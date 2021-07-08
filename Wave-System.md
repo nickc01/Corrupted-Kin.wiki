@@ -27,7 +27,22 @@ Nice! We can even have multiple functions by adding them together, creating even
 
 ![Wacky Wave Motion](https://user-images.githubusercontent.com/12601671/124832619-85c44480-df42-11eb-837a-fb976ee43aeb.gif)
 
-All of this is essentially how the waves are created, where instead of functions, they are referred to as **Generators**.
+All of this is essentially how the waves are created. You can view the example graph [here](https://www.desmos.com/calculator/bhzuxxjzvr)
 
-## Generators
+# Generators
 
+Generators are what generate the waves, just like the functions in the example graph. There are several different kinds of generators that are used during the Corrupted Kin fight:
+## [Ambient Wave](https://github.com/nickc01/Corrupted-Kin/blob/master/Assets/MOD%20FILES/Scripts/Wave%20System/Wave%20Types/AmbientWave.cs)
+This wave creates the default ambient motion that is always active throughout the fight:
+
+![Ambient Wave](https://user-images.githubusercontent.com/12601671/124843839-6afcca80-df58-11eb-8043-e84d3aa962ee.gif)
+
+## [Left and Right Slam Waves](https://github.com/nickc01/Corrupted-Kin/blob/master/Assets/MOD%20FILES/Scripts/Wave%20System/Wave%20Types/SlamWave.cs)
+These are massive waves that occur when Corrupted Kin slams into the ground or when a bomb lands on the ground. The Left and Right waves are separate generators, but in this fight, they are both used at the same time to create two large waves that go in opposite directions.
+
+![Slam Wave](https://user-images.githubusercontent.com/12601671/124844784-cf208e00-df5a-11eb-9d1b-5c1d37586f1f.gif)
+
+## [Burrow Wave](https://github.com/nickc01/Corrupted-Kin/blob/master/Assets/MOD%20FILES/Scripts/Wave%20System/Wave%20Types/BurrowWave.cs)
+The burrow wave is a special wave that is only used during the move when the boss burrows under the ground and jumps out of the infection ocean
+
+![Burrow Wave](https://user-images.githubusercontent.com/12601671/124845852-34757e80-df5d-11eb-8ebb-88f7b22c149f.gif)
