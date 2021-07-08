@@ -46,3 +46,23 @@ These are massive waves that occur when Corrupted Kin slams into the ground or w
 The burrow wave is a special wave that is only used during the move when the boss burrows under the ground and jumps out of the infection ocean
 
 ![Burrow Wave](https://user-images.githubusercontent.com/12601671/124845852-34757e80-df5d-11eb-8ebb-88f7b22c149f.gif)
+
+Every frame, the Wave System will loop over all the wave points and recalculate their height values. This calculation occurs in the [CalculateWave](https://github.com/nickc01/Corrupted-Kin/blob/4300018ad1a9d17797af9f447a0b8cf461fe71aa/Assets/MOD%20FILES/Scripts/Wave%20System/WaveSystem.cs#L1018) function:
+```csharp
+//Used for calculating the height of a wave at a certain point
+float CalculateWave(float x)
+{
+	//Converts the x value from a range of (-WaveWidth/2 : +WaveWidth/2) to a range of (0 : WaveWidth)
+	x += WaveWidth / 2f;
+	float value = 0f;
+	//Loop over all the wave generators and calculate the height of a wave at the particular x position
+	for (int i = 0; i < generators.Count; i++)
+	{
+		value = generators[i].Calculate(x, value);
+	}
+	return value;
+}
+```
+For each wave point, it will loop over all of the currently active wave generators, and use them to calculate the new height for the particular point. It uses all the generators so that they can interact with each other. The generators can customize how they interact, and in Corrupted Kin's case, most of them simply add together. That way, when two waves come crashing into each other, they sum up to form an even taller wave.
+
+![Colliding Waves](https://user-images.githubusercontent.com/12601671/124854737-6bec2700-df6d-11eb-9392-cfc11ac866f7.gif)
